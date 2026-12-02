@@ -25,7 +25,8 @@ export function normalizeEndpoint(raw) {
   if (/\/chat\/completions$/i.test(path)) {
     path = path.slice(0, -'/chat/completions'.length);
   }
-  if (!/\/v1$/i.test(path)) path += '/v1';
+  if (/\/v1$/i.test(path)) path = path.replace(/\/v1$/i, '/v1');
+  else path += '/v1';
   if (!path.startsWith('/')) path = `/${path}`;
 
   url.pathname = `${path}/chat/completions`;

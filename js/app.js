@@ -189,8 +189,10 @@ function createTurnEl(turn) {
   translation.className = 'turn-translation';
   translation.dir = 'auto';
 
-  if (turn.error) {
-    translation.textContent = turn.translation || 'Çeviri alınamadı.';
+  const incomplete = !turn.pending && !turn.error && !turn.translation;
+
+  if (turn.error || incomplete) {
+    translation.textContent = turn.translation || '—';
     if (!turn.translation) translation.classList.add('is-muted');
   } else if (turn.pending && !turn.translation) {
     translation.classList.add('is-muted');
@@ -202,11 +204,11 @@ function createTurnEl(turn) {
 
   article.append(meta, original, translation);
 
-  if (turn.error) {
+  if (turn.error || incomplete) {
     const errorRow = document.createElement('div');
     errorRow.className = 'turn-error';
     const message = document.createElement('span');
-    message.textContent = turn.error;
+    message.textContent = turn.error || 'Bu cümle çevrilmedi.';
     const retry = document.createElement('button');
     retry.type = 'button';
     retry.className = 'text-btn';

@@ -50,7 +50,18 @@ export function loadSession() {
   return {
     id: stored.id || `s-${Date.now()}`,
     startedAt: Number(stored.startedAt) || null,
-    turns: stored.turns.filter((turn) => turn && typeof turn.text === 'string' && typeof turn.side === 'string'),
+    turns: stored.turns
+      .filter((turn) => turn && typeof turn.text === 'string' && typeof turn.side === 'string')
+      .map((turn) => {
+        const wasPending = Boolean(turn.pending);
+        return {
+          ...turn,
+          pending: false,
+          translation: typeof turn.translation === 'string' ? turn.translation : '',
+          latency: Number(turn.latency) || 0,
+          error: turn.error || (wasPending ? 'Çeviri tamamlanmadı' : ''),
+        };
+      }),
     summary: typeof stored.summary === 'string' ? stored.summary : '',
   };
 }
@@ -75,6 +86,7 @@ export function saveSession(session) {
         ts: turn.ts,
         latency: turn.latency || 0,
         error: turn.error || '',
+        pending: Boolean(turn.pending),
       })),
     };
     localStorage.setItem(SESSION_KEY, JSON.stringify(payload));
