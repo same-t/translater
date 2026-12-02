@@ -1,0 +1,16 @@
+{
+  "name": "translater",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tarayıcıda çalışan, tamamen yerel iki dilli canlı çeviri ve sesli tercüme arayüzü",
+  "scripts": {
+    "start": "node server.mjs",
+    "mock": "node tools/mock-server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

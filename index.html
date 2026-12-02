@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6F3EC">
+  <meta name="description" content="Tarayıcıda çalışan, tamamen yerel iki dilli canlı çeviri ve sesli tercüme arayüzü.">
+  <title>Translater — iki dil, tek ekran</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-mic" viewBox="0 0 24 24">
+      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+      <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+      <path d="M12 19v3"/>
+    </symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24">
+      <rect x="7" y="7" width="10" height="10" rx="1.5"/>
+    </symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24">
+      <path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/>
+      <path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/>
+    </symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24">
+      <path d="m8 3-4 4 4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24">
+      <path d="M11 5 6.5 9H3v6h3.5L11 19Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+      <path d="M18.5 5.5a9 9 0 0 1 0 13"/>
+    </symbol>
+    <symbol id="i-volume-off" viewBox="0 0 24 24">
+      <path d="M11 5 6.5 9H3v6h3.5L11 19Z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/>
+    </symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24">
+      <rect x="2" y="6" width="20" height="12" rx="2"/>
+      <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect width="14" height="14" x="8" y="8" rx="2"/>
+      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24">
+      <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+      <path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+      <path d="M8 16H3v5"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/><path d="M12 8v5"/><path d="M12 17h.01"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+      <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+    </symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24">
+      <path d="M2.1 12.3a1 1 0 0 1 0-.7 10.8 10.8 0 0 1 19.8 0 1 1 0 0 1 0 .7 10.8 10.8 0 0 1-19.8 0"/>
+      <circle cx="12" cy="12" r="3"/>
+    </symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24">
+      <path d="M10.7 5.1a10.8 10.8 0 0 1 11.2 6.6 1 1 0 0 1 0 .7 10.7 10.7 0 0 1-1.4 2.5"/>
+      <path d="M14.1 14.2a3 3 0 0 1-4.2-4.3"/>
+      <path d="M17.5 17.5A10.8 10.8 0 0 1 2.1 12.3a1 1 0 0 1 0-.7 10.8 10.8 0 0 1 4.4-5.1"/>
+      <path d="m2 2 20 20"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+    </symbol>
+  </svg>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./" aria-label="Translater ana ekran">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="2" y="2" width="18" height="18" rx="6" fill="#1B1916"/>
+            <rect x="12" y="12" width="18" height="18" rx="6" fill="#C43F27" stroke="#F6F3EC" stroke-width="2.5"/>
+          </svg>
+          <span class="brand-word">translater</span>
+        </a>
+
+        <div class="session-chip" id="sessionChip" hidden>
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="mono" id="sessionTimer">00:00</span>
+          <span class="chip-sep" aria-hidden="true"></span>
+          <span id="turnCount">0 cümle</span>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="icon-btn" id="btnRail" type="button" aria-label="Görüşme notları" aria-pressed="false" title="Görüşme notları">
+            <svg class="icon" aria-hidden="true"><use href="#i-panel"></use></svg>
+          </button>
+          <button class="icon-btn" id="btnExport" type="button" aria-label="Markdown olarak indir" title="Markdown olarak indir">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+          </button>
+          <button class="icon-btn" id="btnNew" type="button" aria-label="Yeni görüşme" title="Yeni görüşme">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+          </button>
+          <button class="status-pill" id="btnStatus" type="button" title="API bağlantısını ayarla">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="statusText">Anahtar yok</span>
+          </button>
+          <button class="icon-btn" id="btnSettings" type="button" aria-label="Ayarlar" title="Ayarlar">
+            <svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="body">
+      <main class="main">
+        <div class="notice" id="supportNotice" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+          <span id="supportNoticeText"></span>
+        </div>
+
+        <div class="transcript-wrap" id="transcriptWrap">
+          <div class="transcript">
+            <section class="empty" id="emptyState">
+              <div class="empty-copy">
+                <p class="eyebrow">Yerel çeviri masası</p>
+                <h1>İki dil.<br><span class="underlined">Tek ekran.<svg viewBox="0 0 220 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8c30-5 60-6 90-4 32 2 65 4 124-2"/></svg></span></h1>
+                <p class="lede">Mikrofona basıp kendi dilinde konuş. Karşı taraf kendi dilinde duysun; döküm ve çeviri aynı anda görünsün.</p>
+                <div class="empty-actions">
+                  <button class="primary-btn" id="btnStartA" type="button">
+                    <svg class="icon" aria-hidden="true"><use href="#i-mic"></use></svg>
+                    Mikrofonla başla
+                  </button>
+                  <button class="ghost-btn" id="btnDemo" type="button">Örnek görüşme</button>
+                </div>
+                <p class="empty-note">Ses tanıma tarayıcıda çalışır. Çeviri için Ayarlar’dan OpenAI uyumlu bir uç nokta gir.</p>
+              </div>
+
+              <div class="empty-demo" aria-hidden="true">
+                <article class="demo-card demo-card-a">
+                  <div class="demo-meta"><span class="demo-who">Sen</span><span class="demo-code">TR</span><span class="demo-time">14:02</span></div>
+                  <p class="demo-original">Yeni entegrasyonu konuşalım mı?</p>
+                  <p class="demo-translation">Shall we talk about the new integration?</p>
+                </article>
+                <article class="demo-card demo-card-b">
+                  <div class="demo-meta"><span class="demo-who">Karşı taraf</span><span class="demo-code">EN</span><span class="demo-time">14:02</span></div>
+                  <p class="demo-original">Sure, I have twenty minutes.</p>
+                  <p class="demo-translation">Tabii, yirmi dakikam var.</p>
+                </article>
+                <div class="demo-caption"><span class="live-dot" aria-hidden="true"></span> canlı çeviri · 0,8 sn</div>
+              </div>
+            </section>
+
+            <div class="turn-list" id="turnList"></div>
+            <div id="draftSlot"></div>
+          </div>
+        </div>
+
+      <footer class="composer">
+        <div class="composer-inner">
+          <div class="langbar">
+            <button class="lang-btn" id="langA" type="button" aria-label="Senin dilini seç">
+              <span class="lang-name">Türkçe</span>
+              <span class="lang-code">TR</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+            </button>
+            <button class="swap-btn" id="btnSwap" type="button" aria-label="Dilleri değiştir" title="Dilleri değiştir">
+              <svg class="icon" aria-hidden="true"><use href="#i-swap"></use></svg>
+            </button>
+            <button class="lang-btn" id="langB" type="button" aria-label="Karşı tarafın dilini seç">
+              <span class="lang-name">English</span>
+              <span class="lang-code">EN</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+            </button>
+            <span class="langbar-note" id="langNote">Türkçe → English · iki yönlü</span>
+            <button class="tts-toggle" id="btnTts" type="button" aria-pressed="true" title="Çeviriyi sesli oku">
+              <svg class="icon" aria-hidden="true"><use href="#i-volume"></use></svg>
+              <span>Sesli oku</span>
+            </button>
+          </div>
+
+          <div class="talk-row">
+            <button class="talk talk-a" id="talkA" type="button" aria-pressed="false">
+              <span class="talk-icon"><svg class="icon" aria-hidden="true"><use href="#i-mic"></use></svg></span>
+              <span class="talk-copy"><strong class="talk-label">Sen konuş</strong><span class="talk-sub">Türkçe → English</span></span>
+              <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            </button>
+            <button class="talk talk-b" id="talkB" type="button" aria-pressed="false">
+              <span class="talk-icon"><svg class="icon" aria-hidden="true"><use href="#i-mic"></use></svg></span>
+              <span class="talk-copy"><strong class="talk-label">Karşı taraf</strong><span class="talk-sub">English → Türkçe</span></span>
+              <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            </button>
+          </div>
+
+          <div class="underbar">
+            <button class="text-btn" id="btnType" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-keyboard"></use></svg>
+              Yazarak çevir
+            </button>
+            <span class="hint" id="composerHint">Mikrofona bas, cümleni söyle; çeviri anında görünür</span>
+          </div>
+
+          <form class="typebar" id="typebar" hidden>
+            <select id="typeSide" aria-label="Kim yazıyor">
+              <option value="a">Sen</option>
+              <option value="b">Karşı taraf</option>
+            </select>
+            <input id="typeInput" type="text" placeholder="Çevrilecek metni yaz…" autocomplete="off" spellcheck="false">
+            <button class="primary-btn" type="submit">Çevir</button>
+            <button class="icon-btn" id="btnTypeClose" type="button" aria-label="Yazma alanını kapat">
+              <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+            </button>
+          </form>
+        </div>
+      </footer>
+      </main>
+
+      <aside class="rail" id="rail" aria-label="Görüşme notları">
+        <div class="rail-top">
+          <span class="eyebrow">Görüşme</span>
+          <button class="icon-btn rail-close" id="btnRailClose" type="button" aria-label="Notları kapat">
+            <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+          </button>
+        </div>
+
+        <section class="rail-card">
+          <div class="rail-head">
+            <h2>Oturum</h2>
+            <span class="mono rail-timer" id="railTimer">00:00</span>
+          </div>
+          <dl class="stat-list">
+            <div><dt>Yön</dt><dd id="railPair">TR → EN</dd></div>
+            <div><dt>Cümle</dt><dd id="railTurns">0</dd></div>
+            <div><dt>Durum</dt><dd id="railState">Hazır</dd></div>
+          </dl>
+        </section>
+
+        <section class="rail-card">
+          <div class="rail-head">
+            <h2>Görüşme özeti</h2>
+            <button class="text-btn" id="btnSummary" type="button">Özet çıkar</button>
+          </div>
+          <div class="summary-body" id="summaryBody"></div>
+        </section>
+
+        <section class="rail-card rail-quiet">
+          <h2>Nasıl çalışır</h2>
+          <p>Ses, tarayıcının konuşma tanımasıyla metne dönüşür. Metin yalnızca girdiğin uç noktaya gönderilir; döküm bu cihazda kalır.</p>
+          <p class="rail-meta">v1.0.0 · yerel</p>
+        </section>
+      </aside>
+    </div>
+
+  </div>
+
+  <div class="rail-backdrop" id="railBackdrop"></div>
+
+  <dialog class="sheet" id="settingsDialog" aria-labelledby="settingsTitle">
+    <form id="settingsForm" novalidate>
+      <header class="sheet-head">
+        <div><p class="eyebrow">Bağlantı ve tercihler</p><h2 id="settingsTitle">Ayarlar</h2></div>
+        <button class="icon-btn" type="button" data-close aria-label="Kapat"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </header>
+
+      <div class="sheet-body">
+        <section class="field-group">
+          <div class="group-head"><h3>AI servisi</h3><span class="group-note">yalnızca <code>/v1/chat/completions</code></span></div>
+
+          <div class="field">
+            <label for="setBaseUrl">Base URL</label>
+            <input id="setBaseUrl" name="baseUrl" type="text" inputmode="url" placeholder="https://api.openai.com" autocomplete="off" spellcheck="false" required>
+            <small><code>/v1</code> eklemene gerek yok; adres otomatik tamamlanır.</small>
+          </div>
+
+          <div class="field">
+            <label for="setApiKey">API anahtarı</label>
+            <div class="input-wrap">
+              <input id="setApiKey" name="apiKey" type="password" placeholder="sk-…" autocomplete="off" spellcheck="false">
+              <button class="input-action" id="btnToggleKey" type="button" aria-label="Anahtarı göster">
+                <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>
+              </button>
+            </div>
+            <small>Yalnızca bu tarayıcıda saklanır; uç noktan dışında hiçbir yere gönderilmez.</small>
+          </div>
+
+          <div class="field-pair">
+            <div class="field">
+              <label for="setModel">Model</label>
+              <input id="setModel" name="model" list="modelList" placeholder="gpt-4o-mini" autocomplete="off" spellcheck="false" required>
+              <datalist id="modelList">
+                <option value="gpt-4o-mini"></option>
+                <option value="gpt-4.1-mini"></option>
+                <option value="gpt-4o"></option>
+                <option value="gpt-4.1"></option>
+                <option value="o4-mini"></option>
+                <option value="llama-3.3-70b-versatile"></option>
+                <option value="qwen3:8b"></option>
+              </datalist>
+            </div>
+            <div class="field">
+              <label for="setTemperature">Sıcaklık <output id="tempOut">0.2</output></label>
+              <input id="setTemperature" name="temperature" type="range" min="0" max="1" step="0.1">
+            </div>
+          </div>
+
+          <div class="check-row">
+            <label class="check"><input id="setStoreKey" type="checkbox"><span>Anahtarı bu cihazda sakla</span></label>
+            <button class="text-btn" id="btnTest" type="button">Bağlantıyı test et</button>
+          </div>
+          <p class="test-result" id="testResult" role="status"></p>
+        </section>
+
+        <section class="field-group">
+          <h3>Konuşma</h3>
+          <div class="check-row">
+            <label class="check"><input id="setTts" type="checkbox"><span>Çeviriyi sesli oku</span></label>
+            <label class="check"><input id="setSaveHistory" type="checkbox"><span>Görüşmeyi bu cihazda sakla</span></label>
+          </div>
+          <div class="field">
+            <label for="setRate">Konuşma hızı <output id="rateOut">1.0</output></label>
+            <input id="setRate" type="range" min="0.6" max="1.4" step="0.1">
+          </div>
+          <small class="group-copy">Ses, seçilen dilin sistem sesiyle okunur. Kulaklık kullanıyorsan karşı tarafın duyması için sesi hoparlöre ver.</small>
+        </section>
+
+        <section class="field-group">
+          <h3>Veriler</h3>
+          <p class="group-copy">Ayarlar, anahtar ve görüşme dökümü bu tarayıcıdan silinir. Bu işlem geri alınamaz.</p>
+          <button class="ghost-btn danger" id="btnClearData" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
+            Tüm yerel verileri sil
+          </button>
+        </section>
+      </div>
+
+      <footer class="sheet-foot">
+        <button class="ghost-btn" type="button" data-close>Vazgeç</button>
+        <button class="primary-btn" type="submit">Kaydet</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="sheet sheet-sm" id="langDialog" aria-labelledby="langTitle">
+    <header class="sheet-head">
+      <div><p class="eyebrow">Konuşma dili</p><h2 id="langTitle">Dil seç</h2></div>
+      <button class="icon-btn" type="button" data-close aria-label="Kapat"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </header>
+    <div class="lang-search">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+      <input id="langSearch" type="search" placeholder="Dil ara: Almanca, Deutsch…" autocomplete="off">
+    </div>
+    <div class="lang-list" id="langList" role="listbox" aria-label="Diller"></div>
+  </dialog>
+
+  <div class="toast-stack" id="toasts" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
