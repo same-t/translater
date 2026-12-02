@@ -43,6 +43,8 @@ Sağ üstteki **Ayarlar** düğmesini aç:
 
 Uygulama **yalnızca** `${baseUrl}/v1/chat/completions` ucunu kullanır. Başka bir uç nokta çağrılmaz; `/v1` eklemene gerek yok, adres otomatik tamamlanır. `Bağlantıyı test et` düğmesi küçük bir istek atıp gecikmeyi gösterir.
 
+![Ayarlar: base URL, API anahtarı ve model](docs/ayarlar.png)
+
 Yerel modeller için:
 
 ```text
